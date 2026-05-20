@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Grow Kit AR - Let's Grow!</title>
+
+  <!-- Google Font - Nunito for kid-friendly look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- A-Frame 1.2.0 (Recommended for AR.js v3.4.5 compatibility) -->
+  <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+  <!-- AR.js 3.4.5 -->
+  <script src="https://unpkg.com/@ar-js-org/ar.js@3.4.5/aframe/build/aframe-ar.js"></script>
+
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="loading-content">
+      <div class="loading-emoji">🌱</div>
+      <div class="loading-title">Get Ready to Grow!</div>
+      <div class="loading-text">Setting up your garden adventure...</div>
+      <div class="loading-progress">
+        <div class="loading-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI Overlay - Kids Friendly -->
+  <div id="uiOverlay">
+    <div id="sceneIndicator"></div>
+    <h2 id="sceneTitle">🌱 Insert Growing Medium</h2>
+    <p id="sceneInstruction">Fill the pot with the growing medium, leaving about 2cm from the top.</p>
+    <div id="controls">
+      <button id="prevBtn">⬅️ Back</button>
+      <button id="nextBtn">Next ➡️</button>
+      <button id="audioToggle" aria-label="Toggle sound">🔊</button>
+    </div>
+  </div>
+
+  <!-- Marker Status Toast -->
+  <div id="markerStatus">Found it! 🌟</div>
+
+  <!-- Debug Panel -->
+  <div id="debugPanel" class="hidden">
+    <button id="debugToggle">🔧 Debug Info</button>
+    <div>Marker: <span id="debugMarker" class="debug-value">Scanning...</span></div>
+    <div>Model: <span id="debugModel" class="debug-value">Loading...</span></div>
+    <div>Scene: <span id="debugScene" class="debug-value">0 / 4</span></div>
+    <div>Audio: <span id="debugAudio" class="debug-value">Ready</span></div>
+    <div>Camera: <span id="debugCamera" class="debug-value">Starting...</span></div>
+    <div>AR.js: <span id="debugARJS" class="debug-value">Loading...</span></div>
+  </div>
+
+  <!-- AR Scene -->
+  <a-scene
+    id="arScene"
+    arjs="sourceType: webcam; trackingMethod: best; minConfidence: 0.6; debugUIEnabled: false; detectionMode: mono_and_matrix;"
+    vr-mode-ui="enabled: false"
+    embedded
+    renderer="logarithmicDepthBuffer: true; antialias: true;"
+  >
+    <!-- HIRO Marker -->
+    <a-marker
+      id="hiroMarker"
+      preset="hiro"
+      smooth="true"
+      smoothCount="10"
+      smoothTolerance="0.01"
+      smoothThreshold="5"
+    >
+      <!-- 3D Model Container -->
+      <a-entity id="arModel" position="0 0 0" scale="8 8 8" visible="true"></a-entity>
+    </a-marker>
+
+    <!-- Camera -->
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script src="app.js"></script>
+</body>
+</html>
