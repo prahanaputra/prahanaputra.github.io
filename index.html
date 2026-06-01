@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  
 
   <!-- Loading Screen -->
   <div id="loadingScreen">
@@ -36,8 +37,8 @@
   <!-- UI Overlay - Kids Friendly -->
   <div id="uiOverlay">
     <div id="sceneIndicator"></div>
-    <h2 id="sceneTitle">🌱 Insert Growing Medium</h2>
-    <p id="sceneInstruction">Fill the pot with the growing medium, leaving about 2cm from the top.</p>
+    <h2 id="sceneTitle">🌱 Masukkan Media Tanam</h2>
+    <p id="sceneInstruction">Isi pot dengan tanah hingga penuh.</p>
     <div id="controls">
       <button id="prevBtn">⬅️ Back</button>
       <button id="nextBtn">Next ➡️</button>
@@ -67,17 +68,21 @@
     embedded
     renderer="logarithmicDepthBuffer: true; antialias: true;"
   >
-    <!-- HIRO Marker -->
+    <!-- Custom Pattern Marker -->
+
     <a-marker
       id="hiroMarker"
-      preset="hiro"
-      smooth="true"
-      smoothCount="10"
-      smoothTolerance="0.01"
-      smoothThreshold="5"
+      type="barcode"
+      value="0"
     >
+
       <!-- 3D Model Container -->
-      <a-entity id="arModel" position="0 0 0" scale="8 8 8" visible="true"></a-entity>
+      <a-entity 
+        id="arModel"
+        position="0 0 0"
+        scale="20 20 20" 
+        visible="true">
+      </a-entity>
     </a-marker>
 
     <!-- Camera -->
