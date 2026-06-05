@@ -1,5 +1,6 @@
 /* Grow Kit AR - Kids-Friendly Modern Styles */
 
+
 * {
   box-sizing: border-box;
 }
@@ -32,22 +33,6 @@ body {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
-}
-
-/* Fun background pattern */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image:
-    radial-gradient(circle at 20% 80%, rgba(255, 159, 67, 0.3) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(74, 222, 48, 0.3) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(255, 107, 157, 0.2) 0%, transparent 40%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 #arScene {
