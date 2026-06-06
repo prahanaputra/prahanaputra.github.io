@@ -46,7 +46,9 @@
   const state = {
     currentScene: 0,
     audioMuted: false,
-    markerFound: false
+    markerFound: false,
+    modelAngle: 0, // Track rotation angle on Y-axis
+    modelTilt: 300  // Fixed tilt angle on X-axis (degrees)
   };
 
   // ================= ELEMENTS =================
@@ -74,6 +76,7 @@
 
     setupButtons();
     setupMarkerEvents();
+    startRotationLoop();
 
     changeScene(0, false);
 
@@ -165,19 +168,25 @@
   function loadModel(path) {
     if (!arModel) return;
 
+    // Remove any existing animations
+    arModel.removeAttribute('animation');
+    arModel.removeAttribute('animation__float');
+
     arModel.setAttribute('gltf-model', path);
 
-    // 🔁 Rotasi pelan
-    arModel.setAttribute(
-      'animation',
-      'property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear'
-    );
+    // Reset angle when loading new model
+    state.modelAngle = 0;
+    arModel.setAttribute('rotation', `${state.modelTilt} 0 0`);
+  }
 
-    // ✨ efek floating (optional tapi bagus)
-    arModel.setAttribute(
-      'animation__float',
-      'property: position; to: 0 0.2 0; dir: alternate; loop: true; dur: 2000; easing: easeInOutSine'
-    );
+  // ================= ROTATION LOOP =================
+  function startRotationLoop() {
+    function rotate() {
+      state.modelAngle += 0.3; // Speed: higher = faster
+      arModel.setAttribute('rotation', `${state.modelTilt} ${state.modelAngle} 0`);
+      requestAnimationFrame(rotate);
+    }
+    rotate();
   }
 
   // ================= AUDIO =================
